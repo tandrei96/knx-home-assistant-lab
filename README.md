@@ -4,6 +4,14 @@ A small KNX installation connected to Home Assistant, with Python scripts that a
 
 Four relays can each be switched from a wired push button, a battery-free wireless switch, a glass push button with a display, and Home Assistant.
 
+<p>
+  <img src="images/buttons-demo.webp" height="420" alt="Pressing the four KNX buttons: their LEDs change between green and red as the relays switch">
+  <img src="images/push-buttons.jpg" height="420" alt="Glass push button showing the time and temperature, next to the four-button push button">
+  <img src="images/lab-overview.jpg" height="420" alt="The lab panel with two lamps lit green and red">
+</p>
+
+Green means the relay is on, red means it is off.
+
 ## What you can reuse
 
 - **Add a wireless kinetic switch** to an ebelong RF-KNX coupler with one command
@@ -21,6 +29,13 @@ Four relays can each be switched from a wired push button, a battery-free wirele
 | 0.1.3 | MDT BE-TAL5502.01 | 4 buttons with status LEDs |
 | 0.1.4 | ebelong ERC21-KNX | Receives the wireless kinetic switches |
 | 0.1.5 | MDT BE-TAS86T.02 | 6 buttons, display and temperature sensor |
+
+A Finder KNX power supply feeds the line.
+
+<p>
+  <img src="images/knx-rail.jpg" height="300" alt="From left to right: Finder power supply, Dinuy IT KNT 004 relay actuator and MDT IP router">
+  <img src="images/rf-coupler.jpg" height="300" alt="ebelong RF-KNX coupler with its antenna">
+</p>
 
 ```mermaid
 flowchart LR
@@ -67,6 +82,7 @@ Full steps: [docs/GUIDE.md](docs/GUIDE.md) · All settings: [docs/CONFIGURATION.
 
 - KNX actuators switch mains voltage. Leave that wiring to a qualified electrician.
 - Back up your project before using `--program`. A download can't be undone.
+- **Never publish a photo of a KNX Secure device's label.** It shows the device certificate, which is a security key.
 - **Keep your real switch Ids and `.knxproj` files private.** The Id is how the coupler recognises a switch, and a project file describes your whole installation.
 
 ## Project contents
