@@ -1,0 +1,34 @@
+{
+  "_comment": "Complete example: living room BE-TAS86T at 0.1.5, with two lamps controlled through Home Assistant.",
+  "template": "templates/tas86_template.json",
+  "device": {"address": "0.1.5", "name": "Living room temperature sensor (BE-TAS86T)"},
+  "ranges": {"1": "Sensors", "1/0": "Temperature", "2": "Home Assistant",
+             "2/0": "Switching", "2/1": "Status", "2/2": "System"},
+  "profile": "mdt_smart86",
+  "buttons": {
+    "1": {"text": "Lamp L",  "switch": "2/0/1", "status": "2/1/1"},
+    "2": {"text": "Lamp R",   "switch": "2/0/0", "status": "2/1/0"},
+    "3": {"text": "Living 1", "switch": "0/0/1", "status": "0/1/0"},
+    "4": {"text": "Living 3", "switch": "0/0/3", "status": "0/1/2"},
+    "5": {"text": "Living 2", "switch": "0/0/2", "status": "0/1/1"},
+    "6": {"text": "Living 4", "switch": "0/0/4", "status": "0/1/3"}
+  },
+  "links": [
+    {"object": 135, "ga": "1/0/0", "sending": true},
+    {"object": 141, "ga": "2/2/0", "sending": true}
+  ],
+  "home_assistant": {
+    "sensors": [{"name": "Living room temperature", "state_address": "1/0/0", "type": "temperature"}],
+    "expose": [
+      {"type": "datetime", "address": "2/2/0"},
+      {"type": "binary", "entity_id": "light.lamp_right", "address": "2/1/0"},
+      {"type": "binary", "entity_id": "light.lamp_left", "address": "2/1/1"}
+    ],
+    "automations": [
+      {"id": "knx_tas86_button2_lamp_r", "alias": "KNX TAS86 button 2 (top right) -> Lamp_R",
+       "ga": "2/0/0", "entity_id": "light.lamp_right"},
+      {"id": "knx_tas86_button1_lamp_l", "alias": "KNX TAS86 button 1 (top left) -> Lamp_L",
+       "ga": "2/0/1", "entity_id": "light.lamp_left"}
+    ]
+  }
+}

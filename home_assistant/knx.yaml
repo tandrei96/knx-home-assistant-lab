@@ -1,0 +1,48 @@
+# KNX lights for Home Assistant - KNX_Lab, example configuration
+#
+# Each relay of the Dinuy IT KNT 004 actuator (0.1.2) is a light:
+#   address       = switch group address (shared with the push buttons and the
+#                   wireless kinetic switches)
+#   state_address = the actuator's switch feedback, so the state follows every press
+#
+# If a light already exists in the KNX panel (UI), remove it here. Do not add it twice.
+#
+# Included from configuration.yaml with:   knx: !include knx.yaml
+
+light:
+  - name: "Relay A1"
+    address: "0/0/1"
+    state_address: "0/1/0"
+
+  - name: "Relay B1"
+    address: "0/0/2"
+    state_address: "0/1/1"
+
+  - name: "Relay A2"
+    address: "0/0/3"
+    state_address: "0/1/2"
+
+  - name: "Relay B2"
+    address: "0/0/4"
+    state_address: "0/1/3"
+
+sensor:
+  # MDT BE-TAS86T.02 (0.1.5), internal temperature sensor
+  - name: "Living room temperature"
+    state_address: "1/0/0"
+    type: temperature
+    sync_state: true
+
+expose:
+  # Date and time for the MDT BE-TAS86T.02 display (object 141, DPT 19.001).
+  # Sent regularly and answered when the device asks for it at startup.
+  - type: datetime
+    address: "2/2/0"
+
+  # State of the lamps, for the BE-TAS86T buttons 2 (Lamp_R) and 1 (Lamp_L) (toggle status + LED)
+  - type: binary
+    entity_id: light.lamp_right
+    address: "2/1/0"
+  - type: binary
+    entity_id: light.lamp_left
+    address: "2/1/1"

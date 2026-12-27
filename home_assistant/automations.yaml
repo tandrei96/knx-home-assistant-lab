@@ -1,0 +1,36 @@
+- id: 'knx_tas86_button2_lamp_r'
+  alias: KNX TAS86 button 2 (top right) -> Lamp_R
+  description: MDT BE-TAS86T button 2 (top right) sends 1/0 on 2/0/0; switch the Lamp_R accordingly
+  triggers:
+  - trigger: knx.telegram
+    destination:
+    - 2/0/0
+    group_value_write: true
+    group_value_response: false
+    group_value_read: false
+    incoming: true
+    outgoing: false
+  conditions: []
+  actions:
+  - action: "{{ 'light.turn_on' if trigger.payload == 1 else 'light.turn_off' }}"
+    target:
+      entity_id: light.lamp_right
+  mode: queued
+- id: 'knx_tas86_button1_lamp_l'
+  alias: KNX TAS86 button 1 (top left) -> Lamp_L
+  description: MDT BE-TAS86T button 1 (top left) sends 1/0 on 2/0/1; switch the Lamp_L accordingly
+  triggers:
+  - trigger: knx.telegram
+    destination:
+    - 2/0/1
+    group_value_write: true
+    group_value_response: false
+    group_value_read: false
+    incoming: true
+    outgoing: false
+  conditions: []
+  actions:
+  - action: "{{ 'light.turn_on' if trigger.payload == 1 else 'light.turn_off' }}"
+    target:
+      entity_id: light.lamp_left
+  mode: queued

@@ -1,0 +1,14 @@
+# ETS projects contain manufacturer data, project history and possibly keys
+*.knxproj
+*.xknx
+*.knxkeys
+*.zip
+
+# Real switch Ids, written by kinetic_switch.py
+scripts/inputs/kinetic_*.json
+
+# Generated
+home_assistant/generated/
+secrets.yaml
+__pycache__/
+*.log

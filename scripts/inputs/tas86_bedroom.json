@@ -1,0 +1,25 @@
+{
+  "_comment": "EXAMPLE: a second BE-TAS86T in a bedroom at 0.1.6, same settings as 0.1.5. Edit the address, names, texts and group addresses, then run with --dry-run first.",
+  "template": "templates/tas86_template.json",
+  "device": {"address": "0.1.6", "name": "Bedroom temperature sensor (BE-TAS86T)"},
+  "ranges": {"1": "Sensors", "1/0": "Temperature"},
+  "group_addresses": [
+    {"address": "1/0/1", "name": "Bedroom temperature (BE-TAS86T)", "dpt": "9.001"}
+  ],
+  "profile": "mdt_smart86",
+  "buttons": {
+    "1": {"text": "Lamp L",  "switch": "2/0/1", "status": "2/1/1"},
+    "2": {"text": "Lamp R",   "switch": "2/0/0", "status": "2/1/0"},
+    "3": {"text": "Living 1", "switch": "0/0/1", "status": "0/1/0"},
+    "4": {"text": "Living 3", "switch": "0/0/3", "status": "0/1/2"},
+    "5": {"text": "Living 2", "switch": "0/0/2", "status": "0/1/1"},
+    "6": {"text": "Living 4", "switch": "0/0/4", "status": "0/1/3"}
+  },
+  "links": [
+    {"object": 135, "ga": "1/0/1", "sending": true},
+    {"object": 141, "ga": "2/2/0"}
+  ],
+  "home_assistant": {
+    "sensors": [{"name": "Bedroom temperature", "state_address": "1/0/1", "type": "temperature"}]
+  }
+}
